@@ -24,10 +24,10 @@ class SnapshotWorker(Worker):
     def _snapshot_id(self) -> str:
         return self.context.responseElements.snapshotId
 
-    def execute(self, tags: dict[str, str]) -> dict[str, str | list[str]]:
+    def execute(self, owner_name, create_date,code_name):
         self._client.create_tags(
             Resources=[self._snapshot_id],
-            Tags=[{'Key': key, 'Value': val} for key, val in tags.items()]
+            Tags=[{'Key': 'owner', 'Value': owner_name},{'Key': 'create', 'Value': create_date},{'Key': 'code', 'Value': code_name}]
         )
 
         return {'snapshot': self._snapshot_id}

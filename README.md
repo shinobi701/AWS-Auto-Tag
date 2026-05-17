@@ -1,5 +1,44 @@
 # AWS AUTO TAG
 
+## これなに？
+
+リソースが作成された時に 作成者のIAM ARM / 作られた日時(UTC) を自動的にタグ付けするLambda関数
+
+## デプロイ
+
+```
+$ git clone https://github.com/yasutaka-kato/AWS-Auto-Tag
+$ cd AWS-Auto-Tag
+$ sam build
+$ sam deploy --guided --capabilities CAPABILITY_IAM CAPABILITY_NAMED_IAM
+  Stack Name [AWS-Auto-Tag]: 
+  AWS Region [ap-northeast-1]: 
+  Parameter EnableLog [True]: 
+  Parameter LogRetentionInDays [7]: 
+  #Shows you resources changes to be deployed and require a 'Y' to initiate deploy
+  Confirm changes before deploy [y/N]: 
+  #SAM needs permission to be able to create roles to connect to the resources in your template
+  Allow SAM CLI IAM role creation [Y/n]: 
+  #Preserves the state of previously provisioned resources when an operation fails
+  Disable rollback [y/N]: 
+  Save arguments to configuration file [Y/n]: 
+  SAM configuration file [samconfig.toml]: 
+  SAM configuration environment [default]: 
+```
+
+消すときは
+
+```
+$ sam delete
+```
+
+ゴミが残るっぽい
+
+aws-sam-cli-managed-default/5bf4ad70-9114-11ef-960e-0ef49295c121	CloudFormation	Stack<br>
+aws-sam-cli-managed-default-samclisourcebucket-qazglyyuncwb			SNS	Topic
+
+# 以下は元のドキュメント
+
 ## About
 
 AWS-Auto-Tag is an open-to-use solution to tag AWS resources when they are created. Tags can be set by json format configuration, support using of expression keys/values, conditional and restrict for specific service.
